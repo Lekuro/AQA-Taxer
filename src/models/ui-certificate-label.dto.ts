@@ -14,6 +14,6 @@ export interface CertificateDetailsDto {
 
 export interface ShownCertificateDto {
   owner: string;
-  details: CertificateDetailsDto;
+  details: Record<string, string>;
   detailsArray: [string, string][];
 }

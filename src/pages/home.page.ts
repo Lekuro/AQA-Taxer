@@ -1,6 +1,10 @@
 import { Locator, Page } from "@playwright/test";
 import fs from "fs";
 import path from "path";
+import {
+  ShownCertificateDto,
+  UiCertificateLabelDto,
+} from "../models/ui-certificate-label.dto";
 
 export class HomePage {
   private get runThisProjectButton(): Locator {
@@ -33,17 +37,20 @@ export class HomePage {
 
   public async addCertificate(certPath: string) {
     await this.addCertificateButton.click();
-    await this.drag8dropCertificate(certPath);
+    await this.dragAndDropCertificate(certPath);
     await this.certificateDetailsTable.waitFor({ state: "visible" });
   }
 
-  public async getCertificateLoadedData() {
+  public async getCertificateLoadedData(): Promise<ShownCertificateDto> {
     await this.certificateOwner.click();
     const owner = await this.certificateOwner.innerText();
     const detailsText = await this.certificateDetailsTable.innerText();
-    const detailsArray = detailsText
+    const detailsArray: [string, string][] = detailsText
       .split("\n")
-      .map((line) => line.split("\t"));
+      .map((line) => {
+        const [label = "", value = ""] = line.split("\t");
+        return [label, value];
+      });
     const details = await this.getCertificateDetails();
     return { owner: owner, details: details, detailsArray: detailsArray };
   }
@@ -65,7 +72,7 @@ export class HomePage {
     return details;
   }
 
-  private async drag8dropCertificate(certPath: string) {
+  private async dragAndDropCertificate(certPath: string) {
     const fileName = path.basename(certPath);
     const buffer = fs.readFileSync(certPath);
 
