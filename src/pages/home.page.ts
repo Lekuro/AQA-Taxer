@@ -1,10 +1,7 @@
 import { Locator, Page } from "@playwright/test";
 import fs from "fs";
 import path from "path";
-import {
-  ShownCertificateDto,
-  UiCertificateLabelDto,
-} from "../models/ui-certificate-label.dto";
+import { ShownCertificateDto } from "../models/ui-certificate-label.dto";
 
 export class HomePage {
   private get runThisProjectButton(): Locator {

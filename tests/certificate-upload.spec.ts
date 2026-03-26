@@ -10,10 +10,8 @@ test("upload certificate and validate details", async ({ page }) => {
   await homePage.runThisProject();
   await homePage.addCertificate(certPath);
   const actualFromUi = await homePage.getCertificateLoadedData();
-  console.log(actualFromUi);
 
   const parsedCertificate = parseCertificate(certPath);
-  console.log(parsedCertificate);
 
   expect(actualFromUi.owner).toBe(parsedCertificate["Common Name:"]);
   // Checking the order of details as they are displayed in the UI
@@ -23,17 +21,5 @@ test("upload certificate and validate details", async ({ page }) => {
     ["Valid From:", parsedCertificate["Valid From:"]],
     ["Valid To:", parsedCertificate["Valid To:"]],
   ]);
-  expect(actualFromUi.details).toBe(parsedCertificate);
-  expect(actualFromUi.details["Common Name:"]).toBe(
-    parsedCertificate["Common Name:"],
-  );
-  expect(actualFromUi.details["Issuer CN:"]).toBe(
-    parsedCertificate["Issuer CN:"],
-  );
-  expect(actualFromUi.details["Valid From:"]).toBe(
-    parsedCertificate["Valid From:"],
-  );
-  expect(actualFromUi.details["Valid To:"]).toBe(
-    parsedCertificate["Valid To:"],
-  );
+  expect(actualFromUi.details).toEqual(parsedCertificate);
 });
